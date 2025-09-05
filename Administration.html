@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-[#30354C] text-white shadow-md">
+    <nav class="container mx-auto flex items-center justify-between px-6 py-3">
+      <div class="flex items-center gap-2">
+        <img src="flexi.png" alt="Logo" class="h-10 w-10">
+        <span class="font-bold text-lg">FlexiDays</span>
+      </div>
+      <ul class="flex gap-6 font-medium">
+        <li><a href="dashboard.html" class="hover:text-[#A3B9FF]">Dashboard</a></li>
+        <li><a href="Conges.html" class="hover:text-[#A3B9FF]">Mes congés</a></li>
+        <li><a href="Demande.html" class="hover:text-[#A3B9FF] ">Demande de congé</a></li>
+        <li><a href="Administration.html" class="hover:text-[#A3B9FF] font-semibold border-b-2 border-[#A3B9FF] pb-1">Administration</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+       <button class="p-2 rounded-3xl hover:bg-amber-300">
+         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5" />
+</svg>
+        </button>
+        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 ">
+  <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z" />
+</svg>
+</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 1 section-->
+  <section class="container mx-auto px-6 py-6">
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold">Gestion des congés</h1>
+        <p class="text-gray-500">Gérez toutes les demandes de congés des employés</p>
+      </div>
+      <div class="flex gap-2">
+        <button class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-100">Filtrer</button>
+        <button class="px-4 py-2 border rounded-lg text-sm hover:bg-gray-100">Exporter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-yellow-400">
+      <p class="text-gray-500">En attente</p>
+      <p class="text-2xl font-bold">12</p>
+    </div>
+    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-green-500">
+      <p class="text-gray-500">Approuvées</p>
+      <p class="text-2xl font-bold">45</p>
+    </div>
+    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-red-500">
+      <p class="text-gray-500">Refusées</p>
+      <p class="text-2xl font-bold">3</p>
+    </div>
+    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-blue-500">
+      <p class="text-gray-500">Total ce mois</p>
+      <p class="text-2xl font-bold">60</p>
+    </div>
+  </section>
+
+  <!-- Demandes de congés -->
+  <section class="container mx-auto px-6 py-8">
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-lg font-semibold">Demandes de congés</h2>
+      <div class="flex gap-2">
+        <select class="border rounded-lg text-sm px-3 py-1">
+          <option>Tous les statuts</option>
+          <option>En attente</option>
+          <option>Approuvé</option>
+          <option>Refusé</option>
+        </select>
+        <input type="text" placeholder="Rechercher un employé..." class="border rounded-lg text-sm px-3 py-1" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Carte employé -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <div class="flex justify-between items-center mb-3">
+          <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
+</svg>
+</div>
+            <div>
+              <h3 class="font-bold">Marie Dubois</h3>
+              <p class="text-sm text-gray-500">Développeuse</p>
+            </div>
+          </div>
+          <span class="bg-yellow-100 text-yellow-600 px-2 py-1 text-xs rounded">En attente</span>
+        </div>
+        
+        <p><strong>Type :</strong> Congés payés</p>
+        <p><strong>Du :</strong> 15 Jan 2025</p>
+        <p><strong>Au :</strong> 22 Jan 2025</p>
+        <p><strong>Durée :</strong> 5 jours</p>
+        
+        <div class="mt-4 flex gap-2">
+          <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Approuver</button>
+          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Refuser</button>
+        </div>
+      </div>
+
+      <!-- carte 2 et 3 -->
+      <div class="bg-white shadow rounded-lg p-4">
+        <div class="flex justify-between items-center mb-3">
+          <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
+</svg>
+</div>
+            <div>
+              <h3 class="font-bold">Pierre Martin</h3>
+              <p class="text-sm text-gray-500">Designer</p>
+            </div>
+          </div>
+          <span class="bg-yellow-100 text-yellow-600 px-2 py-1 text-xs rounded">En attente</span>
+        </div>
+        
+        <p><strong>Type :</strong> Congé maladie</p>
+        <p><strong>Du :</strong> 20 Jan 2025</p>
+        <p><strong>Au :</strong> 21 Jan 2025</p>
+        <p><strong>Durée :</strong> 2 jours</p>
+        
+        <div class="mt-4 flex gap-2">
+          <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Approuver</button>
+          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Refuser</button>
+        </div>
+      </div>
+
+      <div class="bg-white shadow rounded-lg p-4">
+        <div class="flex justify-between items-center mb-3">
+          <div class="flex gap-3 items-center">
+            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
+  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
+</svg>
+</div>
+            <div>
+              <h3 class="font-bold">Sophie Laurent</h3>
+              <p class="text-sm text-gray-500">Chef de projet</p>
+            </div>
+          </div>
+          <span class="bg-green-100 text-green-600 px-2 py-1 text-xs rounded">Approuvé</span>
+        </div>
+        
+        <p><strong>Type :</strong> Congés payés</p>
+        <p><strong>Du :</strong> 25 Jan 2025</p>
+        <p><strong>Au :</strong> 05 Fév 2025</p>
+        <p><strong>Durée :</strong> 8 jours</p>
+        
+        <div class="mt-4 flex gap-2">
+          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Voir</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pagination -->
+  <div class="container mx-auto px-6 py-4 flex justify-between items-center text-sm text-gray-600">
+    <p>Affichage de 1 à 4 sur 60 demandes</p>
+    <div class="flex gap-2">
+      <button class="px-3 py-1 border rounded hover:bg-gray-100">Précédent</button>
+      <button class="px-3 py-1 border rounded bg-indigo-600 text-white">1</button>
+      <button class="px-3 py-1 border rounded hover:bg-gray-100">2</button>
+      <button class="px-3 py-1 border rounded hover:bg-gray-100">3</button>
+      <button class="px-3 py-1 border rounded hover:bg-gray-100">Suivant</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#30354C] text-white mt-12">
+    <div class="container mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h4 class="font-semibold mb-2">Ressources Humaines</h4>
+        <p>Service RH</p>
+        <p>rh@entreprise.com</p>
+        <p>01 23 45 67 89</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Adresse</h4>
+        <p>123 Rue de l’Entreprise</p>
+        <p>75001 Paris</p>
+        <p>France</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Liens utiles</h4>
+        <a href="#" class="block hover:text-[#A3B9FF]">Règlement intérieur</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Convention collective</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Support IT</a>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Urgence</h4>
+        <p>urgence@entreprise.com</p>
+        <p>06 12 34 56 78</p>
+      </div>
+    </div>
+    <div class="bg-[#20232F] text-center py-4 text-sm">
+      © 2025 Entreprise. Tous droits réservés.
+    </div>
+  </footer>
+
+</body>
+</html>

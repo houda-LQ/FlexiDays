@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes congés</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-[#30354C] text-white shadow-md">
+    <nav class="container mx-auto flex items-center justify-between px-6 py-3">
+      <div class="flex items-center gap-2">
+        <img src="flexi.png" alt="Logo" class="h-10 w-10">
+        <span class="font-bold text-lg">FlexiDays</span>
+      </div>
+      <ul class="flex gap-6 font-medium">
+        <li><a href="dashboard.html" class="hover:text-[#A3B9FF]">Dashboard</a></li>
+        <li><a href="Conges.html" class="hover:text-[#A3B9FF] font-semibold border-b-2 border-[#A3B9FF] pb-1">Mes congés</a></li>
+        <li><a href="Demande.html" class="hover:text-[#A3B9FF] ">Demande de congé</a></li>
+        <li><a href="Administration.html" class="hover:text-[#A3B9FF]">Administration</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+        <button class="p-2 rounded-3xl hover:bg-amber-300">
+         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5" />
+</svg>
+
+        </button>
+        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 ">
+  <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z" />
+</svg>
+</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Titre -->
+  <section class="container mx-auto px-6 py-8">
+    <h1 class="text-2xl font-bold text-[#30354C]">Mes congés</h1>
+    <p class="text-gray-600">Consultez et gérez vos demandes de congés</p>
+  </section>
+
+  <!-- Résumé congés -->
+   
+  <section class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-6">
+    <div class="bg-white shadow rounded-lg p-4 text-center">
+      <button><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+</svg>
+</button>
+      <p class="text-gray-600">Solde restant</p>
+      <p class="text-2xl font-bold text-[#30354C]">23</p>
+    </div>
+
+    <!-- carte2 -->
+    <div class="bg-white shadow rounded-lg p-4 text-center">
+      <button class="text-green-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+</button>
+      <p class="text-gray-600">Approuvés</p>
+      <p class="text-2xl font-bold text-green-600">12</p>
+    </div>
+<!-- carte3 -->
+    <div class="bg-white shadow rounded-lg p-4 text-center">
+      <button class="text-yellow-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+</button>
+      <p class="text-gray-600">En attente</p>
+      <p class="text-2xl font-bold text-yellow-600">2</p>
+    </div>
+    <!-- carte4 -->
+    <div class="bg-white shadow rounded-lg p-4 text-center">
+     <button class="text-red-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+     </button>
+
+      <p class="text-gray-600">Refusés</p>
+      <p class="text-2xl font-bold text-red-600">1</p>
+    </div>
+  </section>
+
+  <!-- Liste des congés -->
+  <section class="container mx-auto px-6 py-8 space-y-4">
+    <!-- Congé en attente -->
+    <div class="bg-white shadow  rounded-lg p-4 border-l-4 border-yellow-400 ">
+      <div class="flex justify-between items-center">
+        <h3 class="font-semibold">Congés d’été</h3>
+        <span class="text-yellow-600 font-medium">En attente</span>
+      </div>
+      <p class="text-sm text-gray-600">Du 15 juillet 2025 au 29 juillet 2025 • 15 jours</p>
+      <p class="text-sm text-gray-500">Type : Congés payés</p>
+      <div class="mt-2 flex gap-2">
+        <button class="px-3 py-1 bg-[#A3B9FF] text-[#30354C] rounded-md text-sm hover:bg-[#30354C] hover:text-white">Modifier</button>
+        <button class="px-3 py-1 bg-red-100 text-red-600 rounded-md text-sm hover:bg-red-200">Annuler</button>
+      </div>
+    </div>
+
+    <!-- Congé approuvé -->
+    <div class="bg-white shadow rounded-lg p-4 border-l-4 border-green-500">
+      <div class="flex justify-between items-center">
+        <h3 class="font-semibold">Congés de Pâques</h3>
+        <span class="text-green-600 font-medium">Approuvé</span>
+      </div>
+      <p class="text-sm text-gray-600">Du 14 avril 2025 au 18 avril 2025 • 5 jours</p>
+      <p class="text-sm text-gray-500">Type : Congés payés</p>
+      <p class="text-xs text-gray-400">Approuvé par Jean Martin</p>
+    </div>
+
+    <!-- Congé refusé -->
+    <div class="bg-white shadow rounded-lg p-4 border-l-4 border-red-500">
+      <div class="flex justify-between items-center">
+        <h3 class="font-semibold">Congés de Noël</h3>
+        <span class="text-red-600 font-medium">Refusé</span>
+      </div>
+      <p class="text-sm text-gray-600">Du 23 décembre 2024 au 2 janvier 2025 • 11 jours</p>
+      <p class="text-sm text-gray-500">Type : Congés payés</p>
+      <p class="text-xs text-red-500">Motif du refus : Période de forte activité, demande trop tardive</p>
+      <p class="text-xs text-gray-400">Refusé par Jean Martin</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#30354C] text-white mt-12">
+    <div class="container mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h4 class="font-semibold mb-2">Ressources Humaines</h4>
+        <p>Service RH</p>
+        <p>rh@entreprise.com</p>
+        <p>01 23 45 67 89</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Adresse</h4>
+        <p>123 Rue de l’Entreprise</p>
+        <p>75001 Paris</p>
+        <p>France</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Liens utiles</h4>
+        <a href="#" class="block hover:text-[#A3B9FF]">Règlement intérieur</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Convention collective</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Support IT</a>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Urgence</h4>
+        <p>urgence@entreprise.com</p>
+        <p>06 12 34 56 78</p>
+      </div>
+    </div>
+    <div class="bg-[#20232F] text-center py-4 text-sm">
+      © 2025 Entreprise. Tous droits réservés.
+    </div>
+  </footer>
+
+</body>
+</html>

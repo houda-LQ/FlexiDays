@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlexiDays — Demande de congé</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <header class="bg-[#30354C] text-white shadow-md">
+    <nav class="container mx-auto flex items-center justify-between px-6 py-3">
+      <div class="flex items-center gap-2">
+        <img src="flexi.png" alt="Logo" class="h-10 w-10">
+        <span class="font-bold text-lg">FlexiDays</span>
+      </div>
+      <ul class="flex gap-6 font-medium">
+        <li><a href="dashboard.html" class="hover:text-[#A3B9FF]">Dashboard</a></li>
+        <li><a href="Conges.html" class="hover:text-[#A3B9FF]">Mes congés</a></li>
+        <li><a href="Demande.html" class="hover:text-[#A3B9FF] font-semibold border-b-2 border-[#A3B9FF] ">Demande de congé</a></li>
+        <li><a href="Administration.html" class="hover:text-[#A3B9FF]">Administration</a></li>
+      </ul>
+      <div class="flex items-center gap-4">
+       <button class="p-2 rounded-3xl hover:bg-amber-300">
+         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0M3.124 7.5A8.969 8.969 0 0 1 5.292 3m13.416 0a8.969 8.969 0 0 1 2.168 4.5" />
+</svg>
+        </button>
+        <div class="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5 ">
+  <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z" />
+</svg>
+</div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenu principal -->
+  <main class="container mx-auto px-6 py-10 space-y-8">
+    <!-- Titre -->
+    <div class="text-center space-y-2">
+      <h1 class="text-2xl font-bold text-gray-900">Nouvelle demande de congé</h1>
+      <p class="text-gray-600">Remplissez le formulaire ci-dessous pour soumettre votre demande de congé.</p>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="bg-white rounded-lg shadow p-6 max-w-2xl mx-auto space-y-6">
+      <form class="space-y-5">
+        <!-- Dates -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="start" class="block text-sm font-medium text-gray-700">Date de début</label>
+            <input id="start" name="start" type="date" required
+              class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-[#30354C] focus:ring-[#30354C]" />
+          </div>
+          <div>
+            <label for="end" class="block text-sm font-medium text-gray-700">Date de fin</label>
+            <input id="end" name="end" type="date" required
+              class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-[#30354C] focus:ring-[#30354C]" />
+          </div>
+        </div>
+
+        <!-- Type de congé -->
+        <div>
+          <label for="type" class="block text-sm font-medium text-gray-700">Type de congé</label>
+          <select id="type" name="type" required
+            class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-[#30354C] focus:ring-[#30354C]">
+            <option value="">Sélectionnez un type de congé</option>
+            <option>Congés payés</option>
+            <option>RTT</option>
+            <option>Congé maladie</option>
+            <option>Congé personnel</option>
+            <option>Formation</option>
+          </select>
+        </div>
+
+        <!-- Justification -->
+        <div>
+          <label for="justify" class="block text-sm font-medium text-gray-700">Justification</label>
+          <textarea id="justify" name="justify" rows="4" maxlength="500"
+            placeholder="Décrivez la raison de votre demande de congé..."
+            class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-[#30354C] focus:ring-[#30354C]"></textarea>
+          <p class="mt-1 text-sm text-gray-500">Maximum 500 caractères</p>
+        </div>
+
+        <!-- Info -->
+        <div class="bg-gray-50 border border-gray-200 rounded-md p-4 text-sm text-gray-700">
+          <span class="font-semibold">Information importante :</span>
+          Votre demande sera transmise à votre manager pour validation.  
+          Vous recevrez une notification par email une fois la décision prise.
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex items-center gap-4">
+          <button type="submit"
+  class="flex items-center gap-2 px-6 py-3 bg-[#30354C] text-white rounded-xl shadow 
+         hover:bg-[#1f2438] hover:scale-105 active:scale-95 
+         transition-transform duration-300 ease-in-out">
+         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
+            
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+</svg>
+
+
+   Soumettre la demande
+</button>
+
+          <button type="reset"
+            class="flex items-center gap-2 px-6 py-3 bg-[#879cf8] text-white rounded-xl shadow 
+         hover:bg-[#abb6e9] hover:scale-105 active:scale-95 
+         transition-transform duration-300 ease-in-out">
+         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 hover:animate-spin">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+</svg>
+
+             Réinitialiser
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+      <!-- Section Mes dernières demandes -->
+    <section class="container mx-auto px-6 py-12">
+      <h2 class="text-xl font-bold text-gray-900 mb-6">Mes dernières demandes</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Carte congés payés -->
+<div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 
+            hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] 
+            transition duration-300 ease-in-out">        
+              <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold text-gray-800">Congés payés</h3>
+            <span class="px-3 py-1 text-sm rounded-full bg-yellow-100 text-yellow-700 font-medium">
+              En attente
+            </span>
+          </div>
+          <p class="text-sm text-gray-600">15/03/2025 → 19/03/2025</p>
+        </div>
+
+        <!-- Carte congé personnel -->
+<div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 
+            hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] 
+            transition duration-300 ease-in-out">
+                      <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold text-gray-800">Congé personnel</h3>
+            <span class="px-3 py-1 text-sm rounded-full bg-green-100 text-green-700 font-medium">
+                Approuvé
+            </span>
+          </div>
+          <p class="text-sm text-gray-600">08/02/2025 → 08/02/2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+      <footer class="bg-[#30354C] text-white mt-12">
+    <div class="container mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-4 gap-6">
+      <div>
+        <h4 class="font-semibold mb-2">Ressources Humaines</h4>
+        <p>Service RH</p>
+        <p>rh@entreprise.com</p>
+        <p>01 23 45 67 89</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Adresse</h4>
+        <p>123 Rue de l’Entreprise</p>
+        <p>75001 Paris</p>
+        <p>France</p>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Liens utiles</h4>
+        <a href="#" class="block hover:text-[#A3B9FF]">Règlement intérieur</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Convention collective</a>
+        <a href="#" class="block hover:text-[#A3B9FF]">Support IT</a>
+      </div>
+      <div>
+        <h4 class="font-semibold mb-2">Urgence</h4>
+        <p>urgence@entreprise.com</p>
+        <p>06 12 34 56 78</p>
+      </div>
+    </div>
+    <div class="bg-[#20232F] text-center py-4 text-sm">
+      © 2025 Entreprise. Tous droits réservés.
+    </div>
+  </footer>
+
+
+</body>
+</html>
