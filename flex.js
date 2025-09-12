@@ -27,84 +27,65 @@ axios.get("http://localhost:3000/notifications")
 
 
 
+//Dashboard
 
 
-// Dashboard
-const congesPayes = document.getElementById("congesPayes");
-const rtt = document.getElementById("RTT");
-const maladie = document.getElementById("maladie");
-
+// Sélecteurs pour les compteurs
 const enAttente = document.getElementById("en-attente");
 const approuvees = document.getElementById("approuvees");
 const refusees = document.getElementById("refusees");
 
-const userId = "1"; // utilisateur connecté
+const userId = "1"; 
 
-// ----------- Fonction pour mettre à jour solde et demandes -------------
-async function updateDashboard() {
-    try {
-        // Récupération des utilisateurs
-        const usersRes = await fetch("http://localhost:3000/utilisateurs");
-        const users = await usersRes.json();
-        const user = users.find(u => u.id === userId);
+// Fonction pour mettre à jour uniquement la carte des demandes 
+async function updateDemandes() {
+  try {
+    // Récupération des demandes de l'utilisateur connecté
+    const reqRes = await fetch(`http://localhost:3000/requests?userId=${userId}`);
+    const requests = await reqRes.json();
 
-        // Récupération des demandes
-        const reqRes = await fetch(`http://localhost:3000/requests?userId=${userId}`);
-        const requests = await reqRes.json();
+    // Mise à jour des compteurs
+    enAttente.textContent = requests.filter(r => r.status === "En attente").length;
+    approuvees.textContent = requests.filter(r => r.status === "Approuvé").length;
+    refusees.textContent = requests.filter(r => r.status === "Refusé").length;
 
-        // Copie du solde initial
-        let solde = { ...user.soldeConge };
-
-        // Soustraction des jours approuvés
-        requests.forEach(req => {
-            if (req.status === "Approuvé") {
-                switch(req.type) {
-                    case "payes":
-                        solde.payes -= req.jours;
-                        break;
-                    case "RTT":
-                        solde.RTT -= req.jours;
-                        break;
-                    case "maladie":
-                        solde.maladie -= req.jours;
-                        break;
-                }
-            }
-        });
-
-        // Mise à jour du DOM pour le solde
-        congesPayes.textContent = solde.payes + " jours";
-        rtt.textContent = solde.RTT + " jours";
-        maladie.textContent = solde.maladie + " jours";
-
-        // Compteur demandes
-        enAttente.textContent = requests.filter(r => r.status === "En attente").length;
-        approuvees.textContent = requests.filter(r => r.status === "Approuvé").length;
-        refusees.textContent = requests.filter(r => r.status === "Refusé").length;
-
-    } catch (error) {
-        console.log("Erreur updateDashboard :", error);
-    }
+  } catch (error) {
+    console.log("Erreur updateDemandes :", error);
+  }
 }
 
-// ----------- Lancer la fonction au chargement -------------
-updateDashboard();
+// Charger les compteurs au démarrage
+updateDemandes();
 
-// ----------- Exemple : ajouter une demande et mettre à jour automatiquement -------------
+// Si tu veux que ça se mette à jour après ajout d'une demande :
 async function addRequest(newRequest) {
-    try {
-        await axios.post("http://localhost:3000/requests", newRequest);
-        // Après ajout, mise à jour dashboard automatiquement
-        updateDashboard();
-    } catch (error) {
-        console.log("Erreur ajout demande :", error);
-    }
+  try {
+    await axios.post("http://localhost:3000/requests", newRequest);
+    // Après ajout, mise à jour automatiquement
+    updateDemandes();
+  } catch (error) {
+    console.log("Erreur ajout demande :", error);
+  }
+}
+const congesPayes = document.getElementById("congesPayes");
+const rtt = document.getElementById("RTT");
+const maladie = document.getElementById("maladie");
+
+async function getAllUsers() {
+  try {
+    const response = await fetch("http://localhost:3000/utilisateurs");
+    const data = await response.json();
+    const user = data.find(u => u.id === userId);
+
+    congesPayes.textContent = user.soldeConge.payes + " jours";
+    rtt.textContent = user.soldeConge.RTT + " jours";
+    maladie.textContent = user.soldeConge.maladie + " jours";
+  } catch (error) {
+    console.log("Erreur récupération utilisateurs :", error);
+  }
 }
 
-
-
-
-
+getAllUsers();
 
 
 
