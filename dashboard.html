@@ -6,8 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+ 
+
 </head>
-<body class="bg-gray-50 font-sans">
+<body class="bg-gray-50 text-gray-800">
 
     <!-- Navbar -->
     <header class="bg-[#30354C] text-white shadow-md">
@@ -45,20 +48,34 @@
                 <p class="text-gray-600">Bienvenu, gérez vos congés et suivez vos demandes</p>
             </div>
 
-            <div class="bg-white p-4 rounded-lg shadow-md">
-                <h2 class="font-semibold text-[#30354C] mb-2">Notifications importantes</h2>
-                <div class="bg-gray-100 p-3 rounded-md flex items-start space-x-3">
-                    <span class="text-[#2847d3] "><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+           <div id="carousel" class="bg-white p-4 rounded-lg shadow-md">
+    <h2 class="font-semibold text-[#30354C] mb-2">Notifications importantes</h2>
+     <div class="bg-gray-100 p-3 rounded-md flex items-start space-x-3">
+                    <!-- <span class="text-[#2847d3] "><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
   <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
 </svg>
-</span>
-                    <div>
-                        <h3 class="font-semibold text-[#30354C]">Fermeture exceptionnelle</h3>
-                        <p class="text-gray-700">Les bureaux seront fermés le 15 mars 2025 pour maintenance. Planifiez vos congés en conséquence.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+</span> -->
+                   
+             
+
+    <!-- Template de notification (invisible, pour le JS) -->
+    <div class="bg-gray-100 p-3 rounded-md flex items-start space-x-3 hidden" id="notification-template">
+        <span class="text-[#2847d3]">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            </svg>
+        </span>
+        <div>
+            <h3 class="font-semibold text-[#30354C]"><span class="title"></span></h3>
+            <p class="text-gray-700"><span class="description"></span></p>
+        </div>
+    </div> 
+
+    <!-- Container vide pour les notifications dynamiques -->
+    <div id="notifications-container"></div>
+</div>
+
+        </section> 
 
        <!-- Cartes-->
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
@@ -71,9 +88,9 @@
             </svg>
             <h3 class="text-white font-semibold text-lg">Solde de congés</h3>
         </div>
-        <p class="text-white mb-1">Congés payés : <strong>25 jours</strong></p>
-        <p class="text-white mb-1">RTT : <strong>8 jours</strong></p>
-        <p class="text-white">Congés maladie : <strong>5 jours</strong></p>
+        <p class="text-white mb-1">Congés payés : <strong id="congesPayes">25 jours</strong></p>
+        <p class="text-white mb-1">RTT : <strong id="RTT">8 jours</strong></p>
+        <p class="text-white">Congés maladie : <strong id="maladie">5 jours</strong></p>
     </div>
 
     <!-- Demandes en cours -->
@@ -84,9 +101,9 @@
             </svg>
             <h3 class="text-white font-semibold text-lg">Demandes en cours</h3>
         </div>
-        <p class="text-white mb-1">En attente : <strong>2</strong></p>
-        <p class="text-white mb-1">Approuvées : <strong>5</strong></p>
-        <p class="text-white">Refusées : <strong>0</strong></p>
+        <p class="text-white mb-1">En attente : <strong id="en-attente">2</strong></p>
+        <p class="text-white mb-1">Approuvées : <strong id="approuvees">5</strong></p>
+        <p class="text-white">Refusées : <strong id="refusees">0</strong></p>
     </div>
 
     <!-- Prochains congés -->
@@ -149,6 +166,7 @@ Paramètres
         </section>
 
     </main>
+<script src="flex.js"></script>
 
 </body>
 </html>

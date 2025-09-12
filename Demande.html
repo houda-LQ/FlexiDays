@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FlexiDays — Demande de congé</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
 
 
@@ -63,7 +65,7 @@
 
         <!-- Type de congé -->
         <div>
-          <label for="type" class="block text-sm font-medium text-gray-700">Type de congé</label>
+          <label for="type" class=" text-sm font-medium text-gray-700">Type de congé</label>
           <select id="type" name="type" required
             class="mt-1 w-full rounded-md border-gray-300 shadow-sm focus:border-[#30354C] focus:ring-[#30354C]">
             <option value="">Sélectionnez un type de congé</option>
@@ -120,38 +122,30 @@
       </form>
     </div>
   </main>
-      <!-- Section Mes dernières demandes -->
-    <section class="container mx-auto px-6 py-12">
-      <h2 class="text-xl font-bold text-gray-900 mb-6">Mes dernières demandes</h2>
+    <!-- Section Mes dernières demandes -->
+<section class="container mx-auto px-6 py-12">
+  <h2 class="text-xl font-bold text-gray-900 mb-6">Mes dernières demandes</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Carte congés payés -->
-<div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 
-            hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] 
-            transition duration-300 ease-in-out">        
-              <div class="flex justify-between items-center mb-2">
-            <h3 class="font-semibold text-gray-800">Congés payés</h3>
-            <span class="px-3 py-1 text-sm rounded-full bg-yellow-100 text-yellow-700 font-medium">
-              En attente
-            </span>
-          </div>
-          <p class="text-sm text-gray-600">15/03/2025 → 19/03/2025</p>
-        </div>
+  <!-- Zone où les cartes seront injectées -->
+  <div id="mes-conges" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Les cartes dynamiques seront ajoutées ici -->
+  </div>
 
-        <!-- Carte congé personnel -->
-<div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 
-            hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] 
-            transition duration-300 ease-in-out">
-                      <div class="flex justify-between items-center mb-2">
-            <h3 class="font-semibold text-gray-800">Congé personnel</h3>
-            <span class="px-3 py-1 text-sm rounded-full bg-green-100 text-green-700 font-medium">
-                Approuvé
-            </span>
-          </div>
-          <p class="text-sm text-gray-600">08/02/2025 → 08/02/2025</p>
-        </div>
-      </div>
-    </section>
+  <!-- Template pour une carte de congé -->
+<template id="conge-template">
+  <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100 hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02] transition duration-300 ease-in-out">
+    <div class="flex justify-between items-center mb-2">
+      <h3 class="font-semibold text-gray-800" data-type></h3>
+      <span class="px-3 py-1 text-sm rounded-full font-medium" data-status></span>
+    </div>
+    <p class="text-sm text-gray-600" data-dates></p>
+
+    <!-- Conteneur boutons -->
+    <div class="mt-3 flex gap-2" data-buttons></div>
+  </div>
+</template>
+
+
 
     <!-- Footer -->
       <footer class="bg-[#30354C] text-white mt-12">
@@ -185,6 +179,6 @@
     </div>
   </footer>
 
-
+<script src="./Demande.js"></script>
 </body>
 </html>

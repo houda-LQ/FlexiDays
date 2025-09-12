@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Administration</title>
   <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
 <body class="bg-gray-50 text-gray-800">
 
@@ -51,123 +53,47 @@
 
   <!-- Stats -->
   <section class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-6">
-    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-yellow-400">
-      <p class="text-gray-500">En attente</p>
-      <p class="text-2xl font-bold">12</p>
-    </div>
-    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-green-500">
-      <p class="text-gray-500">Approuvées</p>
-      <p class="text-2xl font-bold">45</p>
-    </div>
-    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-red-500">
-      <p class="text-gray-500">Refusées</p>
-      <p class="text-2xl font-bold">3</p>
-    </div>
-    <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-blue-500">
-      <p class="text-gray-500">Total ce mois</p>
-      <p class="text-2xl font-bold">60</p>
-    </div>
-  </section>
+  <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-yellow-400">
+    <p class="text-gray-500">En attente</p>
+    <p id="stat-en-attente" class="text-2xl font-bold">0</p>
+  </div>
+  <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-green-500">
+    <p class="text-gray-500">Approuvées</p>
+    <p id="stat-approuvees" class="text-2xl font-bold">0</p>
+  </div>
+  <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-red-500">
+    <p class="text-gray-500">Refusées</p>
+    <p id="stat-refusees" class="text-2xl font-bold">0</p>
+  </div>
+  <div class="bg-white shadow rounded-lg p-4 text-center border-l-4 border-blue-500">
+    <p class="text-gray-500">Total ce mois</p>
+    <p id="stat-total" class="text-2xl font-bold">0</p>
+  </div>
+</section>
 
+  
   <!-- Demandes de congés -->
-  <section class="container mx-auto px-6 py-8">
-    <div class="flex justify-between items-center mb-4">
-      <h2 class="text-lg font-semibold">Demandes de congés</h2>
-      <div class="flex gap-2">
-        <select class="border rounded-lg text-sm px-3 py-1">
-          <option>Tous les statuts</option>
-          <option>En attente</option>
-          <option>Approuvé</option>
-          <option>Refusé</option>
-        </select>
-        <input type="text" placeholder="Rechercher un employé..." class="border rounded-lg text-sm px-3 py-1" />
-      </div>
+<section class="container mx-auto px-6 py-8">
+  <div class="flex justify-between items-center mb-4">
+    <h2 class="text-lg font-semibold">Demandes de congés</h2>
+    <div class="flex gap-2">
+      <select id="filtre-statut" class="border rounded-lg text-sm px-3 py-1">
+        <option value="">Tous les statuts</option>
+        <option value="en attente">En attente</option>
+        <option value="approuvé">Approuvé</option>
+        <option value="refusé">Refusé</option>
+      </select>
+      <input id="search-nom" type="text" placeholder="Rechercher un employé..." class="border rounded-lg text-sm px-3 py-1" />
     </div>
+  </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Carte employé -->
-      <div class="bg-white shadow rounded-lg p-4">
-        <div class="flex justify-between items-center mb-3">
-          <div class="flex gap-3 items-center">
-            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
-</svg>
-</div>
-            <div>
-              <h3 class="font-bold">Marie Dubois</h3>
-              <p class="text-sm text-gray-500">Développeuse</p>
-            </div>
-          </div>
-          <span class="bg-yellow-100 text-yellow-600 px-2 py-1 text-xs rounded">En attente</span>
-        </div>
-        
-        <p><strong>Type :</strong> Congés payés</p>
-        <p><strong>Du :</strong> 15 Jan 2025</p>
-        <p><strong>Au :</strong> 22 Jan 2025</p>
-        <p><strong>Durée :</strong> 5 jours</p>
-        
-        <div class="mt-4 flex gap-2">
-          <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Approuver</button>
-          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Refuser</button>
-        </div>
-      </div>
+  <!-- 👉 Container vide qui sera rempli par Axios -->
+  <div id="demandes-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+</section>
 
-      <!-- carte 2 et 3 -->
-      <div class="bg-white shadow rounded-lg p-4">
-        <div class="flex justify-between items-center mb-3">
-          <div class="flex gap-3 items-center">
-            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
-</svg>
-</div>
-            <div>
-              <h3 class="font-bold">Pierre Martin</h3>
-              <p class="text-sm text-gray-500">Designer</p>
-            </div>
-          </div>
-          <span class="bg-yellow-100 text-yellow-600 px-2 py-1 text-xs rounded">En attente</span>
-        </div>
-        
-        <p><strong>Type :</strong> Congé maladie</p>
-        <p><strong>Du :</strong> 20 Jan 2025</p>
-        <p><strong>Au :</strong> 21 Jan 2025</p>
-        <p><strong>Durée :</strong> 2 jours</p>
-        
-        <div class="mt-4 flex gap-2">
-          <button class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">Approuver</button>
-          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Refuser</button>
-        </div>
-      </div>
-
-      <div class="bg-white shadow rounded-lg p-4">
-        <div class="flex justify-between items-center mb-3">
-          <div class="flex gap-3 items-center">
-            <div class="w-10 h-10 bg-gray-200 rounded-full flex items-center justify-center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-6">
-  <path fill-rule="evenodd" d="M18.685 19.097A9.723 9.723 0 0 0 21.75 12c0-5.385-4.365-9.75-9.75-9.75S2.25 6.615 2.25 12a9.723 9.723 0 0 0 3.065 7.097A9.716 9.716 0 0 0 12 21.75a9.716 9.716 0 0 0 6.685-2.653Zm-12.54-1.285A7.486 7.486 0 0 1 12 15a7.486 7.486 0 0 1 5.855 2.812A8.224 8.224 0 0 1 12 20.25a8.224 8.224 0 0 1-5.855-2.438ZM15.75 9a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" clip-rule="evenodd" />
-</svg>
-</div>
-            <div>
-              <h3 class="font-bold">Sophie Laurent</h3>
-              <p class="text-sm text-gray-500">Chef de projet</p>
-            </div>
-          </div>
-          <span class="bg-green-100 text-green-600 px-2 py-1 text-xs rounded">Approuvé</span>
-        </div>
-        
-        <p><strong>Type :</strong> Congés payés</p>
-        <p><strong>Du :</strong> 25 Jan 2025</p>
-        <p><strong>Au :</strong> 05 Fév 2025</p>
-        <p><strong>Durée :</strong> 8 jours</p>
-        
-        <div class="mt-4 flex gap-2">
-          <button class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg hover:bg-gray-200">Voir</button>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- Pagination -->
-  <div class="container mx-auto px-6 py-4 flex justify-between items-center text-sm text-gray-600">
+  <!-- <div class="container mx-auto px-6 py-4 flex justify-between items-center text-sm text-gray-600">
     <p>Affichage de 1 à 4 sur 60 demandes</p>
     <div class="flex gap-2">
       <button class="px-3 py-1 border rounded hover:bg-gray-100">Précédent</button>
@@ -176,7 +102,7 @@
       <button class="px-3 py-1 border rounded hover:bg-gray-100">3</button>
       <button class="px-3 py-1 border rounded hover:bg-gray-100">Suivant</button>
     </div>
-  </div>
+  </div> -->
 
   <!-- Footer -->
   <footer class="bg-[#30354C] text-white mt-12">
@@ -209,6 +135,7 @@
       © 2025 Entreprise. Tous droits réservés.
     </div>
   </footer>
+  <script src="./Administration.js"></script>
 
 </body>
 </html>

@@ -1,0 +1,116 @@
+{
+  "utilisateurs": [
+    {
+      "id": "1",
+      "name": "Houda",
+      "soldeConge": {
+        "payes": 25,
+        "RTT": 8,
+        "maladie": 5
+      }
+    },
+    {
+      "id": "2",
+      "name": "Ahmed",
+      "soldeConge": {
+        "payes": 20,
+        "RTT": 5,
+        "maladie": 3
+      }
+    }
+  ],
+  "notifications": [
+    {
+      "id": "1",
+      "date": "2025-09-10",
+      "message": "Bienvenue sur FlexiDays !"
+    },
+    {
+      "id": "2",
+      "date": "2025-09-09",
+      "message": "N'oubliez pas de soumettre vos demandes de congés."
+    }
+  ],
+  "requests": [
+    {
+      "id": "73ee",
+      "employeeId": "2",
+      "type": "payé",
+      "startDate": "2025-09-12",
+      "endDate": "2025-10-01",
+      "reason": "bbbbbbbbbbbbbbbbbb",
+      "status": "Approuvées",
+      "requestDate": "2025-09-11"
+    },
+    {
+      "id": "9d62",
+      "employeeId": "1",
+      "type": "Congés",
+      "startDate": "2025-09-12",
+      "endDate": "2025-09-20",
+      "reason": "      bbbbbbbb",
+      "status": "Refusé",
+      "requestDate": "2025-09-11"
+    },
+    {
+      "id": "410c",
+      "employeeId": "1",
+      "type": "RTT",
+      "startDate": "2025-09-13",
+      "endDate": "2025-09-16",
+      "reason": "nnnn",
+      "status": "Approuvé",
+      "requestDate": "2025-09-12"
+    },
+    {
+      "id": "02b0",
+      "employeeId": "1",
+      "type": "RTT",
+      "startDate": "2025-09-18",
+      "endDate": "2025-09-27",
+      "reason": "vvvvvvvvvvv\n",
+      "status": "Refusé",
+      "requestDate": "2025-09-12"
+    },
+    {
+      "id": "3fd9",
+      "employeeId": "1",
+      "type": "Formation",
+      "startDate": "2025-09-06",
+      "endDate": "2025-09-30",
+      "reason": "bbbb",
+      "status": "Approuvé",
+      "requestDate": "2025-09-12"
+    },
+    {
+      "id": "b211",
+      "employeeId": "1",
+      "type": "RTT",
+      "startDate": "2025-09-13",
+      "endDate": "2025-09-14",
+      "reason": "nnnnnnn",
+      "status": "Approuvé",
+      "requestDate": "2025-09-12"
+    },
+    {
+      "id": "d4ca",
+      "employeeId": "1",
+      "type": "Congés payés",
+      "startDate": "2025-09-13",
+      "endDate": "2025-09-19",
+      "reason": ",,,,,,,",
+      "status": "Approuvé",
+      "requestDate": "2025-09-12"
+    },
+    {
+      "id": "c193",
+      "employeeId": "1",
+      "type": "Congé maladie",
+      "startDate": "2025-09-19",
+      "endDate": "2025-09-26",
+      "reason": "llllllllll",
+      "status": "Approuvé",
+      "requestDate": "2025-09-12"
+    }
+  ]
+}

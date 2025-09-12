@@ -6,6 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mes congés</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
 <body class="bg-gray-50 text-gray-800">
 
@@ -37,93 +39,84 @@
     </nav>
   </header>
 
+
+  
   <!-- Titre -->
   <section class="container mx-auto px-6 py-8">
     <h1 class="text-2xl font-bold text-[#30354C]">Mes congés</h1>
     <p class="text-gray-600">Consultez et gérez vos demandes de congés</p>
   </section>
 
-  <!-- Résumé congés -->
-   
-  <section class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-6">
+  <!-- Résumé congés (les chiffres seront mis à jour via JS) -->
+  <section class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-6 py-8">
     <div class="bg-white shadow rounded-lg p-4 text-center">
-      <button><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
-</svg>
-</button>
       <p class="text-gray-600">Solde restant</p>
-      <p class="text-2xl font-bold text-[#30354C]">23</p>
+      <p id="congesPayes" class="text-2xl font-bold text-[#30354C]">0</p>
     </div>
-
-    <!-- carte2 -->
     <div class="bg-white shadow rounded-lg p-4 text-center">
-      <button class="text-green-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6 ">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-</svg>
-</button>
       <p class="text-gray-600">Approuvés</p>
-      <p class="text-2xl font-bold text-green-600">12</p>
+      <p id="approuvees" class="text-2xl font-bold text-green-600">0</p>
     </div>
-<!-- carte3 -->
     <div class="bg-white shadow rounded-lg p-4 text-center">
-      <button class="text-yellow-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-</svg>
-</button>
       <p class="text-gray-600">En attente</p>
-      <p class="text-2xl font-bold text-yellow-600">2</p>
+      <p id="en-attente" class="text-2xl font-bold text-yellow-600">0</p>
     </div>
-    <!-- carte4 -->
     <div class="bg-white shadow rounded-lg p-4 text-center">
-     <button class="text-red-600"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
-  <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-</svg>
-     </button>
-
       <p class="text-gray-600">Refusés</p>
-      <p class="text-2xl font-bold text-red-600">1</p>
+      <p id="refusees" class="text-2xl font-bold text-red-600">0</p>
     </div>
   </section>
 
-  <!-- Liste des congés -->
-  <section class="container mx-auto px-6 py-8 space-y-4">
-    <!-- Congé en attente -->
-    <div class="bg-white shadow  rounded-lg p-4 border-l-4 border-yellow-400 ">
+  <!-- Template de carte de congé -->
+  <!-- <template id="conge-template">
+    <div class="conge-card bg-white shadow rounded-lg p-4 border-l-4">
       <div class="flex justify-between items-center">
-        <h3 class="font-semibold">Congés d’été</h3>
-        <span class="text-yellow-600 font-medium">En attente</span>
+        <h3 class="titre font-semibold"></h3>
+        <span class="statut font-medium"></span>
       </div>
-      <p class="text-sm text-gray-600">Du 15 juillet 2025 au 29 juillet 2025 • 15 jours</p>
-      <p class="text-sm text-gray-500">Type : Congés payés</p>
-      <div class="mt-2 flex gap-2">
-        <button class="px-3 py-1 bg-[#A3B9FF] text-[#30354C] rounded-md text-sm hover:bg-[#30354C] hover:text-white">Modifier</button>
-        <button class="px-3 py-1 bg-red-100 text-red-600 rounded-md text-sm hover:bg-red-200">Annuler</button>
+      <p class="dates text-sm text-gray-600"></p>
+      <p class="type text-sm text-gray-500"></p>
+      <p class="extra text-xs"></p>
+      <div class="actions mt-2 flex gap-2 hidden">
+        <button class="btn-modifier px-3 py-1 bg-[#A3B9FF] text-[#30354C] rounded-md text-sm hover:bg-[#30354C] hover:text-white">Modifier</button>
+        <button class="btn-annuler px-3 py-1 bg-red-100 text-red-600 rounded-md text-sm hover:bg-red-200">Annuler</button>
       </div>
     </div>
+  </template> -->
 
-    <!-- Congé approuvé -->
-    <div class="bg-white shadow rounded-lg p-4 border-l-4 border-green-500">
-      <div class="flex justify-between items-center">
-        <h3 class="font-semibold">Congés de Pâques</h3>
-        <span class="text-green-600 font-medium">Approuvé</span>
-      </div>
-      <p class="text-sm text-gray-600">Du 14 avril 2025 au 18 avril 2025 • 5 jours</p>
-      <p class="text-sm text-gray-500">Type : Congés payés</p>
-      <p class="text-xs text-gray-400">Approuvé par Jean Martin</p>
-    </div>
+  <!-- Section vide pour injecter les cards via JS -->
+  <!-- <section id="liste-conges" class="container mx-auto px-6 py-8 space-y-4"> -->
+    <!-- Les cartes dynamiques seront insérées ici -->
+  <!-- </section>
 
-    <!-- Congé refusé -->
-    <div class="bg-white shadow rounded-lg p-4 border-l-4 border-red-500">
-      <div class="flex justify-between items-center">
-        <h3 class="font-semibold">Congés de Noël</h3>
-        <span class="text-red-600 font-medium">Refusé</span>
-      </div>
-      <p class="text-sm text-gray-600">Du 23 décembre 2024 au 2 janvier 2025 • 11 jours</p>
-      <p class="text-sm text-gray-500">Type : Congés payés</p>
-      <p class="text-xs text-red-500">Motif du refus : Période de forte activité, demande trop tardive</p>
-      <p class="text-xs text-gray-400">Refusé par Jean Martin</p>
-    </div>
-  </section>
+  <section class="container mx-auto px-6 py-8 space-y-4"> -->
+
+
+
+
+<section id="liste-conges" class="space-y-4">
+  <!-- Les cartes vont être injectées ici -->
+</section>
+
+<template id="conge-template">
+  <div class="bg-white shadow rounded-lg p-4 border-l-4">
+    <h3 class="font-semibold text-lg" data-titre></h3>
+    <p data-periode></p>
+    <p data-type></p>
+    <p class="mt-2 font-medium" data-statut></p>
+    <div class="mt-3 flex gap-2" data-actions></div>
+  </div>
+</template>
+
+
+  
+
+
+
+
+
+
+  
 
   <!-- Footer -->
   <footer class="bg-[#30354C] text-white mt-12">
@@ -156,6 +149,6 @@
       © 2025 Entreprise. Tous droits réservés.
     </div>
   </footer>
-
+<script src="./conges.js"></script>
 </body>
 </html>
